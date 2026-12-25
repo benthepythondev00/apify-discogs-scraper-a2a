@@ -1,0 +1,55 @@
+# Discogs Scraper A2A Agent
+
+> A2A v1.0 Agent Card and JSON-RPC 2.0 server for the Discogs Scraper Apify Actor, returning structured Discogs release rows and deterministic catalog summaries for vinyl, CD, artist and label searches.
+
+## What it is
+
+Discogs Scraper A2A is a self-hostable A2A v1.0 agent for searching the Discogs music database by keyword, record type (release, master, artist or label), genre and 4-digit year. It wraps the public Apify Actor at https://apify.com/benthepythondev/discogs-scraper. Agents discover it at `/.well-known/agent-card.json`, read the two skills, and call `POST /a2a` with JSON-RPC 2.0.
+
+## Skills
+
+- `discogs.search_releases`: run the Discogs Scraper Actor for `searchQuery` (default `"daft punk"`), `type` (default `release`), optional `genre`, optional 4-digit `year` and `maxResults` (1 to 10000, default 5). Returns one row per result with `id`, `type`, `title`, `year`, `country`, `genre`, `style`, `format`, `label`, `catno`, `barcode`, `master_id`, `thumb`, `cover_image`, `url`, `resource_url`, `search_query` and `scraped_at`.
+- `discogs.catalog_summary`: run the same search and compute `result_count`, `by_type`, `by_country`, `by_year`, `year_stats` (years counted, min, max, median, mean), `by_genre`, `by_style`, `by_format`, `by_label`, rows with cover image, thumb, barcode, catno and master_id, and `missing_fields` from the returned rows only.
+
+## Endpoints (after self-hosting)
+
+- Agent Card: `/.well-known/agent-card.json` (A2A v1.0 AgentCard, JSONRPC interface at `/a2a`)
+- Catalog: `/.well-known/agents.json` (array of agents with capability JSON Schemas)
+- RPC: `POST /a2a` with methods `SendMessage`, `GetTask`, `ListTasks`, `CancelTask`
+- Health: `GET /health`
+
+## Setup
+
+Requirements: Python 3.9 or newer, no third-party packages.
+
+```bash
+git clone https://github.com/benthepythondev00/apify-discogs-scraper-a2a.git
+cd apify-discogs-scraper-a2a
+python3 -m unittest discover -s tests -v
+export APIFY_TOKEN=<your Apify API token>
+export A2A_PUBLIC_URL=https://your-agent-host.example
+python3 server.py --host 127.0.0.1 --port 8787
+```
+
+## Key facts
+
+- Protocol: A2A 1.0, JSON-RPC 2.0 binding.
+- Capabilities: streaming false, pushNotifications false, extendedAgentCard false.
+- Default request: `{"searchQuery": "daft punk", "type": "release", "genre": "", "year": "", "maxResults": 5}`.
+- A `searchQuery` or `genre` is required.
+- Keyless direct Discogs database API access with automatic pagination and rate-limit waits; no proxy or browser needed.
+- One result row per Discogs result; billing on Apify is per returned result row plus the Actor Start event.
+- Task state is in memory for the last 500 tasks and is not persisted across restarts.
+- Every request runs the paid Apify Actor on the server's account. Set `A2A_BEARER_TOKEN` when exposed publicly.
+- Live prices, plan discounts, limits and terms: https://apify.com/benthepythondev/discogs-scraper
+- Source: https://github.com/benthepythondev00/apify-discogs-scraper-a2a
+
+## Example task
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"SendMessage","params":{"message":{"messageId":"msg-1","role":"ROLE_USER","parts":[{"data":{"searchQuery":"daft punk","type":"release","genre":"Electronic","year":"2001","maxResults":25}}]}}}
+```
+
+## Independent project
+
+This is an independent wrapper around the public Apify Actor. It is not endorsed by Apify or by Discogs. Discogs is a trademark of Zink Media, LLC.

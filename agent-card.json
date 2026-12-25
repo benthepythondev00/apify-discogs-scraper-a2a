@@ -1,0 +1,94 @@
+{
+  "name": "💿 Discogs Scraper - Vinyl, Releases & Labels",
+  "description": "Discogs Scraper to search the Discogs music database for vinyl, CDs and releases by artist, album, genre or year. Extract title, year, country, genre, style, format, label, catalog number, barcode and cover image. For record collectors, music data tools and discography databases.",
+  "supportedInterfaces": [
+    {
+      "url": "https://apify-discogs-scraper-a2a.example.com/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "provider": {
+    "organization": "benthepythondev",
+    "url": "https://apify.com/benthepythondev"
+  },
+  "version": "1.0.6",
+  "documentationUrl": "https://apify.com/benthepythondev/discogs-scraper",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": false
+  },
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "discogs.search_releases",
+      "name": "Search Discogs releases, masters, artists and labels",
+      "description": "Run the Discogs Scraper Apify Actor for a keyword (default 'daft punk') with an optional record type, genre and 4-digit year filter, and return up to maxResults structured rows (default 5, maximum 10000). Each row carries id, type, title, year, country, genre array, style array, format array, label array, catno, barcode array, master_id, thumb, cover_image, url, resource_url, search_query and scraped_at. Keyless direct Discogs database API access with automatic pagination and rate-limit waits; no proxy or browser needed. A searchQuery or genre is required.",
+      "tags": [
+        "discogs",
+        "vinyl",
+        "music",
+        "releases",
+        "records",
+        "labels",
+        "artists",
+        "music-database",
+        "discography",
+        "data-extraction",
+        "apify"
+      ],
+      "examples": [
+        "Search Discogs for daft punk type=release genre=Electronic year=2001 limit 25",
+        "Look up Nirvana Nevermind releases in 1991 limit 10",
+        "{\"searchQuery\": \"daft punk\", \"type\": \"release\", \"genre\": \"Electronic\", \"year\": \"2001\", \"maxResults\": 50}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "discogs.catalog_summary",
+      "name": "Summarize Discogs search results by type, year, genre, style, format and label",
+      "description": "Run the same Discogs search and compute deterministic aggregates from the returned rows only: result_count, by_type, by_country, by_year (top 15 each sorted by count then label), numeric year_stats (years_counted, min_year, max_year, median_year, mean_year), by_genre, by_style, by_format and by_label value counts (top 15 each), rows_with_cover_image, rows_with_thumb, rows_with_barcode, rows_with_catno, rows_with_master_id and the core output fields missing from at least one row. No figure is estimated or invented.",
+      "tags": [
+        "discogs",
+        "vinyl",
+        "music-catalog",
+        "catalog-analysis",
+        "statistics",
+        "music-data",
+        "year-distribution",
+        "genre-breakdown",
+        "apify",
+        "summary"
+      ],
+      "examples": [
+        "Summarize Discogs results for daft punk",
+        "Catalog breakdown for jazz releases in 1959",
+        "{\"skill\": \"discogs.catalog_summary\", \"searchQuery\": \"daft punk\", \"maxResults\": 50}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    }
+  ],
+  "iconUrl": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-h04Bx2zxWAMDPS4HJ-jB1coIwcNX-discogs.png"
+}

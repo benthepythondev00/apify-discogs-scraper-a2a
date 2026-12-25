@@ -1,0 +1,50 @@
+{
+  "actor": "benthepythondev/discogs-scraper",
+  "actor_id": "h04Bx2zxWAMDPS4HJ",
+  "name": "discogs-scraper",
+  "title": "💿 Discogs Scraper - Vinyl, Releases & Labels",
+  "username": "benthepythondev",
+  "description": "Discogs Scraper to search the Discogs music database for vinyl, CDs and releases by artist, album, genre or year. Extract title, year, country, genre, style, format, label, catalog number, barcode and cover image. For record collectors, music data tools and discography databases.",
+  "categories": [
+    "AUTOMATION",
+    "ECOMMERCE",
+    "OTHER"
+  ],
+  "picture_url": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-h04Bx2zxWAMDPS4HJ-jB1coIwcNX-discogs.png",
+  "store_url": "https://apify.com/benthepythondev/discogs-scraper",
+  "version": "1.0.6",
+  "pricing": {
+    "model": "PAY_PER_EVENT",
+    "events": [
+      {
+        "key": "apify-actor-start",
+        "title": "Actor Start",
+        "description": "Charged when the Actor starts running. Number of events charged depends on Actor memory (one event per GB, minimum one event).",
+        "price_usd_free": 5e-05,
+        "primary": false,
+        "one_time": true
+      },
+      {
+        "key": "apify-default-dataset-item",
+        "title": "result",
+        "description": "Single result in the default dataset.",
+        "price_usd_free": 0.002,
+        "primary": true,
+        "one_time": false
+      }
+    ]
+  },
+  "example_input": {
+    "searchQuery": "daft punk",
+    "type": "release",
+    "genre": "",
+    "year": "",
+    "maxResults": 5
+  },
+  "stats": {
+    "total_runs": 195,
+    "total_users": 5,
+    "users_30d": 0
+  },
+  "generated_at": "2026-12-25T16:07:19Z"
+}

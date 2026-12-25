@@ -1,0 +1,262 @@
+[
+  {
+    "name": "💿 Discogs Scraper - Vinyl, Releases & Labels",
+    "description": "Discogs Scraper to search the Discogs music database for vinyl, CDs and releases by artist, album, genre or year. Extract title, year, country, genre, style, format, label, catalog number, barcode and cover image. For record collectors, music data tools and discography databases.",
+    "url": "https://apify-discogs-scraper-a2a.example.com/a2a",
+    "version": "1.0.6",
+    "capabilities": [
+      {
+        "name": "search_releases",
+        "description": "Search the Discogs database for releases, masters, artists or labels by keyword with optional genre and 4-digit year filters, returning one structured row per result up to maxResults.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "searchQuery": {
+              "type": "string",
+              "maxLength": 500,
+              "default": "daft punk",
+              "description": "Artist, album or release keyword matched by the Discogs database search, for example 'daft punk' or 'nirvana nevermind'. Required unless genre is provided. Omitted uses the live Actor example value 'daft punk'."
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "release",
+                "master",
+                "artist",
+                "label"
+              ],
+              "default": "release",
+              "description": "What to search for: release (one specific pressing), master (groups all versions of the same recording), artist or label. Default 'release'."
+            },
+            "genre": {
+              "type": "string",
+              "maxLength": 100,
+              "default": "",
+              "description": "Optional Discogs genre filter such as Electronic, Rock or Jazz. A searchQuery or genre is required; genre alone is allowed."
+            },
+            "year": {
+              "type": "string",
+              "maxLength": 4,
+              "pattern": "^(?:[0-9]{4})?$",
+              "default": "",
+              "description": "Optional 4-digit release year filter such as '1997'. Empty means any year."
+            },
+            "maxResults": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000,
+              "default": 5,
+              "description": "Maximum result rows to return (1 to 10000). Billing is per returned result row. Omitted uses 5, matching the Actor's live example run input; the Actor input schema default is 50."
+            }
+          },
+          "additionalProperties": false,
+          "required": []
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "count": {
+              "type": "integer"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "description": "One Discogs search result row with fields id, type, title, year, country, genre (array), style (array), format (array), label (array), catno, barcode (array), master_id, thumb, cover_image, url, resource_url, search_query and scraped_at."
+              }
+            },
+            "runId": {
+              "type": "string"
+            },
+            "datasetId": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "catalog_summary",
+        "description": "Aggregate returned Discogs search rows into type, country, year, genre, style, format and label counts, numeric year statistics, metadata coverage counts and missing core fields.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "searchQuery": {
+              "type": "string",
+              "maxLength": 500,
+              "default": "daft punk",
+              "description": "Artist, album or release keyword matched by the Discogs database search, for example 'daft punk' or 'nirvana nevermind'. Required unless genre is provided. Omitted uses the live Actor example value 'daft punk'."
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "release",
+                "master",
+                "artist",
+                "label"
+              ],
+              "default": "release",
+              "description": "What to search for: release (one specific pressing), master (groups all versions of the same recording), artist or label. Default 'release'."
+            },
+            "genre": {
+              "type": "string",
+              "maxLength": 100,
+              "default": "",
+              "description": "Optional Discogs genre filter such as Electronic, Rock or Jazz. A searchQuery or genre is required; genre alone is allowed."
+            },
+            "year": {
+              "type": "string",
+              "maxLength": 4,
+              "pattern": "^(?:[0-9]{4})?$",
+              "default": "",
+              "description": "Optional 4-digit release year filter such as '1997'. Empty means any year."
+            },
+            "maxResults": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000,
+              "default": 5,
+              "description": "Maximum result rows to return (1 to 10000). Billing is per returned result row. Omitted uses 5, matching the Actor's live example run input; the Actor input schema default is 50."
+            }
+          },
+          "additionalProperties": false,
+          "required": []
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "count": {
+              "type": "integer"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "summary": {
+              "type": "object",
+              "properties": {
+                "result_count": {
+                  "type": "integer"
+                },
+                "by_type": {
+                  "type": "object"
+                },
+                "by_country": {
+                  "type": "object"
+                },
+                "by_year": {
+                  "type": "object"
+                },
+                "year_stats": {
+                  "type": "object",
+                  "properties": {
+                    "years_counted": {
+                      "type": "integer"
+                    },
+                    "min_year": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "max_year": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "median_year": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "mean_year": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "by_genre": {
+                  "type": "object"
+                },
+                "by_style": {
+                  "type": "object"
+                },
+                "by_format": {
+                  "type": "object"
+                },
+                "by_label": {
+                  "type": "object"
+                },
+                "rows_with_cover_image": {
+                  "type": "integer"
+                },
+                "rows_with_thumb": {
+                  "type": "integer"
+                },
+                "rows_with_barcode": {
+                  "type": "integer"
+                },
+                "rows_with_catno": {
+                  "type": "integer"
+                },
+                "rows_with_master_id": {
+                  "type": "integer"
+                },
+                "missing_fields": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            },
+            "runId": {
+              "type": "string"
+            },
+            "datasetId": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    ],
+    "authentication": {
+      "type": "none"
+    },
+    "logo_url": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-h04Bx2zxWAMDPS4HJ-jB1coIwcNX-discogs.png",
+    "agent_card_url": "https://apify-discogs-scraper-a2a.example.com/.well-known/agent-card.json",
+    "documentation_url": "https://apify.com/benthepythondev/discogs-scraper"
+  }
+]
